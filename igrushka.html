@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игрушка — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap"><div id="page"></div></main>
+<section class="social" id="social" aria-label="Мы в социальных сетях"></section>
+<footer class="foot" id="foot"></footer>
+<script src="common.js?v=7"></script>
+<script>
+const t=TOYS.find(x=>x.id===new URLSearchParams(location.search).get('id')),P=$('#page');
+if(!t)P.innerHTML='<div class="empty"><img src="img/geroy-kron.png" alt=""><h3>Не нашли такую игрушку</h3><p>Ссылка устарела или игрушка переехала.</p><a class="btn" href="katalog.html">в каталог <i>→</i></a></div>';
+else{document.title=t.full+' — Дням и Чисами';const [hn,hd]=NAMES[t.hero],ph=[t.img,...t.photos];
+P.innerHTML=`<nav class="crumbs" aria-label="Путь"><a href="katalog.html">Каталог</a><span>/</span><a href="katalog.html?cat=${encodeURIComponent(t.cat)}">${t.cat}</a><span>/ ${t.name}</span></nav>
+<div class="toy-page" style="--c:${t.c}"><div><div class="show" id="show"><img src="img/${t.img}.webp" alt="${t.full}"></div>${ph.length>1?`<div class="thumbs">${ph.map((p,i)=>`<button type="button" aria-label="Фото ${i+1}" aria-pressed="${!i}"><img src="img/${p}.webp" alt=""></button>`).join('')}</div>`:''}</div>
+<div class="about-toy"><p class="meta">${t.cat} · ${t.age}</p><h1>${t.full.replace(/«.*»/,m=>`<span class="nw">${m}</span>`)}</h1><p class="rate">${rate(t)}</p>
+<a class="hero-line" href="katalog.html?hero=${t.hero}"><img src="img/geroy-${t.hero}.png" alt=""><span><b>Герой набора: ${hn}</b><small>${hd}</small></span></a><p>${t.text}</p>
+<div class="buy2"><a class="btn" href="#wb">купить на Wildberries <i>→</i></a><a class="ozon" href="#ozon">на OZON</a></div><p>Покупка проходит на маркетплейсе.</p>
+<h2>Чему учит</h2><ul>${t.learn.map(l=>`<li>${l}</li>`).join('')}</ul>
+<dl><dt>Возраст</dt><dd>${t.age}</dd><dt>Материал</dt><dd>${t.mat}</dd><dt>В наборе</dt><dd>${t.set}</dd></dl></div></div>
+<h2 class="sec-h">Как играть и что развивать</h2><div class="agrid">${ARTS.slice(0,3).map(artCard).join('')}</div>
+<h2 class="sec-h">Ещё игрушки</h2><div class="tgrid three">${TOYS.filter(x=>x!==t).map(toyCard).join('')}</div>`;
+$$('.thumbs button').forEach((b,i)=>b.onclick=()=>{$$('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#show').classList.toggle('photo',i>0);$('#show img').src=`img/${ph[i]}.webp`;});}
+</script>
+</body>
+</html>

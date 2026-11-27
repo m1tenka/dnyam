@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Развитие — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap">
+<img class="dd c-star" src="img/d-star.svg" alt=""><img class="dd c-sun" src="img/d-sun.svg" alt="">
+<h1 class="page-h"><span class="u">Ребёнок внутри нас</span></h1>
+<div class="filter" id="filter" role="group" aria-label="Темы статей"></div>
+<div class="agrid" id="grid" aria-live="polite"></div>
+</main>
+<section class="social" id="social" aria-label="Мы в социальных сетях"></section>
+<footer class="foot" id="foot"></footer>
+<script src="common.js?v=7"></script>
+<script>
+const K=['все','логика','эмоции','воображение','самостоятельность','дружба'];
+const show=k=>{const r=ARTS.filter(a=>k==='все'||a.k===k);$('#grid').innerHTML=r.length?r.map(artCard).join(''):`<div class="empty"><img src="img/geroy-risulya.png" alt=""><h3>Статьи про это уже пишем</h3><p>А пока почитайте про эмоции и логику.</p><button type="button" class="btn" onclick="show('все')" style="border:0;background:none;font:800 18px Nunito;cursor:pointer">все статьи <i>→</i></button></div>`;$$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));};
+$('#filter').innerHTML=K.map(k=>`<button type="button"><span>${k}</span></button>`).join('');$$('#filter button').forEach(b=>b.onclick=()=>show(b.textContent));
+const k=new URLSearchParams(location.search).get('k');show(K.includes(k)?k:'все');
+</script>
+</body>
+</html>

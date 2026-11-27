@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дням и Чисами — деревянные игрушки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+</head>
+<body>
+<main class="stage" id="stage">
+  <svg class="route" id="route" aria-hidden="true"></svg>
+
+  <section class="hero" id="hero" aria-roledescription="слайдер" aria-label="Наши новинки">
+    <div class="slides">
+      <article class="slide on">
+        <img class="bg" src="img/room.webp" alt="">
+        <img class="toy" src="img/balansir.webp" alt="Балансир «Кошки-мышки»: мышки стоят башней на сырной луне">
+        <div class="copy"><h1>С детьми<br>на одном языке</h1><p>Придуманы вместе с психологами и педагогами. Каждый герой отвечает за своё направление развития.</p><a class="btn" href="katalog.html">смотреть каталог <i>→</i></a></div>
+      </article>
+      <article class="slide people">
+        <img class="bg" src="img/dad.webp" alt="Папа и дочка играют набором на полу">
+        <div class="copy"><h2>Набор 3 в 1<br>«Животные»</h2><p>Пазлы на липучках, макси-пазлы и секретики в одной коробке.</p><a class="btn" href="igrushka.html?id=nabor">смотреть игрушку <i>→</i></a></div>
+      </article>
+      <article class="slide">
+        <img class="bg" src="img/room.webp" alt="">
+        <div class="photo-slot">Добавить фото<br>детского стульчика</div>
+        <div class="copy"><h2>Детский<br>стульчик</h2><p>Новинка для игры, рисования и важных разговоров.</p><a class="btn" href="katalog.html">смотреть игрушку <i>→</i></a></div>
+      </article>
+    </div>
+    <header class="top">
+      <a class="logo" href="#hero"><img src="img/logo.png" alt="Дням и Чисами"></a>
+      <nav aria-label="Главное меню" data-nav></nav>
+    </header>
+    <div class="dots" role="group" aria-label="Выбор слайда"><button type="button" aria-label="Слайд 1: Дням и Чисами"></button><button type="button" aria-label="Слайд 2: Набор 3 в 1"></button><button type="button" aria-label="Слайд 3: Детский стульчик"></button></div>
+  </section>
+
+  <section class="about" id="brand">
+    <div class="mission"><h2>С детьми<br><span class="u">на одном языке</span></h2>
+      <p>Вместе с психологами и педагогами переводим детские мысли на наш язык и делаем из них игрушки. Помогают семь героев: у каждого своё направление развития.</p>
+      <a class="btn" href="#heroes">все персонажи <i>→</i></a></div>
+    <img class="dd m-heart" src="img/d-heart.svg" alt=""><img class="doodle sun" src="img/sun.svg" alt="">
+    <div class="fan" id="heroes"></div>
+  </section>
+
+  <section class="kids" id="deti">
+    <div class="blue" aria-hidden="true"></div>
+    <img class="doodle arrow" src="img/arrow.svg" alt=""><img class="doodle grass" src="img/grass.svg" alt="">
+    <img class="dd k-star" src="img/d-star.svg" alt=""><img class="dd k-flower" src="img/d-flower.svg" alt="">
+    <div class="circles">
+      <a href="razvitie.html?k=логика" style="--c:#48A2FB;--p:50% 72%"><span><img src="img/frog-sm.webp" alt="Ребёнок соединяет половинки лягушки"></span><b>логика</b></a>
+      <a href="razvitie.html?k=эмоции" style="--c:#F08AB4;--p:62% 72%"><span><img src="img/dad-sm.webp" alt="Папа и дочка играют вместе"></span><b>эмоции</b></a>
+      <a href="razvitie.html?k=воображение" style="--c:#9B6FD6;--p:78% 45%"><span><img src="img/girl-sm.webp" alt="Девочка открывает секретик"></span><b>воображение</b></a>
+      <a href="razvitie.html?k=самостоятельность" style="--c:#F2994A;--p:70% 30%"><span><img src="img/kid-sm.webp" alt="Мальчик собирает зверя на липучках"></span><b>самостоятельность</b></a>
+    </div>
+    <div class="text"><h2 id="kidsTitle"><span class="u y">Ребёнок внутри нас</span></h2>
+      <p>Хотим помочь родителям растить счастливого ребёнка. Поэтому придумываем игры вместе с психологами: в них радость и развитие случаются одновременно.</p>
+      <a class="btn white" id="kidsBtn" href="razvitie.html">все статьи</a></div>
+  </section>
+
+  <section class="cat-sec" id="katalog">
+    <img class="dd c-star" src="img/d-star2.svg" alt=""><img class="dd c-sun" src="img/d-sun.svg" alt=""><img class="dd c-cloud" src="img/d-cloud.svg" alt="">
+    <h2><span class="u">Наши игрушки</span></h2>
+    <div class="filter" id="filter" role="group" aria-label="Фильтр каталога"></div>
+    <div class="tgrid" id="grid" aria-live="polite"></div>
+    <div class="more-all"><a class="btn" href="katalog.html">весь каталог <i>→</i></a></div>
+  </section>
+  <section class="social" id="social" aria-label="Мы в социальных сетях"></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+<script src="common.js?v=7"></script><script src="app.js?v=7"></script>
+</body>
+</html>

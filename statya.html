@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статья — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap"><div id="page"></div></main>
+<section class="social" id="social" aria-label="Мы в социальных сетях"></section>
+<footer class="foot" id="foot"></footer>
+<script src="common.js?v=7"></script>
+<script>
+const id=new URLSearchParams(location.search).get('id')||'logika',a=ARTS.find(x=>x.id===id),P=$('#page'),more=`<h2 class="sec-h">Ещё по теме</h2><div class="agrid">${ARTS.filter(x=>x!==a).slice(0,3).map(artCard).join('')}</div>`;
+if(a)document.title=a.t+' — Дням и Чисами';
+if(!a||!a.ready)P.innerHTML=`<div class="empty"><img src="img/geroy-risulya.png" alt=""><h3>${a?'Эту статью ещё пишем':'Эта статья куда-то убежала'}</h3><p>${a?a.t:'Ссылка устарела или статья переехала.'}</p><a class="btn" href="razvitie.html">все статьи <i>→</i></a></div>`+more;
+else P.innerHTML=`<article class="article"><nav class="crumbs" aria-label="Путь"><a href="razvitie.html">Развитие</a><span>/</span><a href="razvitie.html?k=${encodeURIComponent(a.k)}">${a.k}</a></nav><p class="meta">${a.k} · ${a.m} · от 3 лет</p><h1>${a.t}</h1><p class="lead">Логика у маленьких детей растёт не из прописей, а из игры руками: сравнить, разложить, построить и проверить. Вот пять заданий, для которых хватит одного набора и десяти минут.</p></article>
+<div class="cover"><img class="h" src="img/geroy-dnyam.png" alt="Дням"><img class="t" src="img/balansir-chisto.webp" alt="Балансир «Кошки-мышки»"></div>
+<article class="article"><h2>Разложи по цвету</h2><p>Попросите собрать все жёлтые детали в одну кучку, а серые в другую. Потом поменяйтесь ролями: пусть ребёнок даёт задание вам.</p>
+<h2>Башня, которая не падает</h2><p>Ставьте мышек на луну по очереди. Перед каждым ходом спрашивайте: куда поставить, чтобы луна не качнулась?</p>
+<a class="from" href="igrushka.html?id=balansir" aria-label="Игрушка из статьи: балансир «Кошки-мышки»"><i class="shade"></i><img src="img/balansir-chisto.webp" alt=""><small>игрушка из статьи</small><h3>балансир<br>«Кошки-мышки»</h3><span class="see">смотреть</span></a>
+<h2>Что лишнее?</h2><p>Положите трёх мышек и кошку. Кто здесь лишний и почему? Правильных ответов может быть несколько, это и есть логика.</p>
+<div class="tip"><b>Совет</b>Не исправляйте сразу. Спросите «почему ты так решил?»: объяснение важнее правильного ответа.</div>
+<h2>Повтори по фото</h2><p>Постройте башню и сфотографируйте. Разберите и попросите собрать точно так же, глядя на снимок.</p>
+<h2>Сколько удержит луна?</h2><p>Сначала угадайте число, потом проверьте. Записывайте рекорды: это первый шаг к счёту и сравнению.</p></article>${more}`;
+</script>
+</body>
+</html>

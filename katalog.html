@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap">
+<img class="dd c-star" src="img/d-star2.svg" alt=""><img class="dd c-sun" src="img/d-sun.svg" alt="">
+<h1 class="page-h"><span class="u">Наши игрушки</span></h1>
+<div class="filter" id="filter" role="group" aria-label="Фильтр каталога"></div>
+<div class="tgrid" id="grid" aria-live="polite"></div>
+</main>
+<section class="social" id="social" aria-label="Мы в социальных сетях"></section>
+<footer class="foot" id="foot"></footer>
+<script src="common.js?v=7"></script>
+<script>
+const q=new URLSearchParams(location.search),hero=NAMES[q.get('hero')]?q.get('hero'):null;
+if(hero)$('.page-h').innerHTML=`<span class="u drawn">Игрушки героя: ${NAMES[hero][0]}</span>`;
+catalog($('#grid'),$('#filter'),{hero});
+const c=$$('#filter button').find(b=>b.textContent===q.get('cat'));if(c)c.click();
+</script>
+</body>
+</html>
