@@ -218,6 +218,6 @@ svg.hd{background:none;fill:none;stroke:var(--on);stroke-width:3.5;stroke-dashar
  .hp-tx{position:relative;z-index:1}.hd.a,.hd.d{display:none}.hd.b{top:auto;bottom:70px;right:16px;width:44px;height:50px}.hd.c{display:none}
  .hp-help{grid-template-columns:1fr;gap:28px;padding:56px 16px 40px}.hp-help h2{font-size:40px;margin-bottom:28px}.hp-help li{font-size:17px;margin-bottom:16px}.hd.e{display:none}
  .hp-more{padding:24px 16px 72px}.hp-more h2{font-size:44px;margin-bottom:24px}.hd.f{right:-56px;width:44px;height:46px}
- .hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hcard b{font-size:34px}.hcard small{font-size:14px}}
+ .hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hcard{padding-left:4px;padding-right:4px}.hcard b{font-size:32px}.hcard small{font-size:12px;line-height:1.1;margin-top:2px}.hcard img{top:calc(var(--ft) + 6%)}}
 .fc{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
 .btn.ink::before{background:var(--ink)}.hp-top .btn.ink{color:#fff}
