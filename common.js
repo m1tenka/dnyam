@@ -46,7 +46,7 @@ const artCard=a=>`<a class="acard" href="statya.html?id=${a.id}"><span class="ph
 /* каталог с фильтром */
 function catalog(box,filter,{hero}={}){
  const show=f=>{const r=TOYS.filter(t=>(f==='все'||t.cat===f)&&(!hero||t.hero===hero));
-  box.innerHTML=r.length?r.map(toyCard).join(''):`<div class="empty"><img src="img/geroy-${hero||"kron"}.png" alt=""><h3>Эти игрушки ещё мастерим</h3><p>А пока загляните в остальные.</p><a class="btn" href="katalog.html">весь каталог <i>→</i></a></div>`;
+  box.innerHTML=r.length?r.map(toyCard).join(''):`<div class="empty"><img src="img/chisami-shar.gif" alt="Чисами с красным шариком"><h3>Эти игрушки ещё мастерим</h3><p>А пока загляните в остальные.</p><a class="btn" href="katalog.html">весь каталог <i>→</i></a></div>`;
   $$('button',filter).forEach(b=>b.setAttribute('aria-pressed',b.textContent===f));};
  filter.innerHTML=CATS.map(c=>`<button type="button"><span>${c}</span></button>`).join('');
  const name=on=>$$('.tcard',box).forEach(e=>e.style.viewTransitionName=on?'c-'+e.dataset.id:'');
