@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="style.css?v=8"><link rel="stylesheet" href="site.css?v=8">
 </head>
 <body class="inner">
 <header class="top" id="top"></header>
 <main class="wrap"><div id="page"></div></main>
 <section class="social" id="social" aria-label="Мы в социальных сетях"></section>
 <footer class="foot" id="foot"></footer>
-<script src="common.js?v=7"></script>
+<script src="common.js?v=8"></script>
 <script>
 const id=new URLSearchParams(location.search).get('id')||'logika',a=ARTS.find(x=>x.id===id),P=$('#page'),more=`<h2 class="sec-h">Ещё по теме</h2><div class="agrid">${ARTS.filter(x=>x!==a).slice(0,3).map(artCard).join('')}</div>`;
 if(a)document.title=a.t+' — Дням и Чисами';

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="style.css?v=8"><link rel="stylesheet" href="site.css?v=8">
 </head>
 <body>
 <main class="stage" id="stage">
@@ -16,25 +16,24 @@
   <section class="hero" id="hero" aria-roledescription="слайдер" aria-label="Наши новинки">
     <div class="slides">
       <article class="slide on">
-        <img class="bg" src="img/room.webp" alt="">
-        <img class="toy" src="img/balansir.webp" alt="Балансир «Кошки-мышки»: мышки стоят башней на сырной луне">
-        <div class="copy"><h1>С детьми<br>на одном языке</h1><p>Придуманы вместе с психологами и педагогами. Каждый герой отвечает за своё направление развития.</p><a class="btn" href="katalog.html">смотреть каталог <i>→</i></a></div>
-      </article>
-      <article class="slide people">
-        <img class="bg" src="img/dad.webp" alt="Папа и дочка играют набором на полу">
-        <div class="copy"><h2>Набор 3 в 1<br>«Животные»</h2><p>Пазлы на липучках, макси-пазлы и секретики в одной коробке.</p><a class="btn" href="igrushka.html?id=nabor">смотреть игрушку <i>→</i></a></div>
+        <picture><source media="(max-width:767px)" srcset="img/slide-bashnya-m.webp"><img class="bg" src="img/slide-bashnya.webp" alt="Мальчик стоит на башне помощника у кухонного стола"></picture>
+        <div class="copy"><h1>Башня<br>помощника</h1><p>Ребёнок сам поднимается к столу и помогает на кухне. Перила со всех сторон, а на грифельной доске можно рисовать.</p><a class="btn" href="katalog.html">смотреть башню <i>→</i></a></div>
       </article>
       <article class="slide">
-        <img class="bg" src="img/room.webp" alt="">
-        <div class="photo-slot">Добавить фото<br>детского стульчика</div>
-        <div class="copy"><h2>Детский<br>стульчик</h2><p>Новинка для игры, рисования и важных разговоров.</p><a class="btn" href="katalog.html">смотреть игрушку <i>→</i></a></div>
+        <picture><source media="(max-width:767px)" srcset="img/slide-nabor-m.webp"><img class="bg" src="img/slide-nabor.webp" alt="Мальчик показывает деревянный пазл-лису"></picture>
+        <div class="copy"><h2>Пазлы 3 в 1<br>Животные</h2><p>Сортер-секретики, макси-пазлы и пазлы-липучки в одной коробке. 66 крупных деталей из дерева для малышей до 3 лет.</p><a class="btn" href="igrushka.html?id=nabor">смотреть набор <i>→</i></a></div>
+      </article>
+      <article class="slide right">
+        <picture><source media="(max-width:767px)" srcset="img/slide-chemodomik-m.webp"><img class="bg" src="img/slide-chemodomik.webp" alt="Три девочки играют с чемодомиком у ёлки"></picture>
+        <div class="copy"><h2>Чемодомик<br>для кукол</h2><p>Кукольный домик в чемоданчике: открыл, а внутри комната с мебелью. Закрыл, взял за ручку и понёс в гости.</p><a class="btn" href="igrushka.html?id=chemodomik">смотреть чемодомик <i>→</i></a></div>
       </article>
     </div>
     <header class="top">
       <a class="logo" href="#hero"><img src="img/logo.png" alt="Дням и Чисами"></a>
       <nav aria-label="Главное меню" data-nav></nav>
+      <a class="btn top-cat" href="katalog.html">каталог</a>
     </header>
-    <div class="dots" role="group" aria-label="Выбор слайда"><button type="button" aria-label="Слайд 1: Дням и Чисами"></button><button type="button" aria-label="Слайд 2: Набор 3 в 1"></button><button type="button" aria-label="Слайд 3: Детский стульчик"></button></div>
+    <div class="dots" role="group" aria-label="Выбор слайда"><button type="button" aria-label="Слайд 1: Башня помощника"></button><button type="button" aria-label="Слайд 2: Пазлы 3 в 1"></button><button type="button" aria-label="Слайд 3: Чемодомик"></button></div>
   </section>
 
   <section class="about" id="brand">
@@ -70,6 +69,6 @@
   <section class="social" id="social" aria-label="Мы в социальных сетях"></section>
   <footer class="foot" id="foot"></footer>
 </main>
-<script src="common.js?v=7"></script><script src="app.js?v=7"></script>
+<script src="common.js?v=8"></script><script src="app.js?v=8"></script>
 </body>
 </html>

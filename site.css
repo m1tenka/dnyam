@@ -110,7 +110,7 @@ h1 .nw{white-space:nowrap}
 .three{margin-top:0}@media(min-width:1181px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:768px) and (max-width:1180px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tgrid:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}.three .win>span{font-size:13px}.three .tag{right:auto;left:16px;top:32px}.three .win img{top:56px;height:190px}.three .sub{white-space:normal;min-height:44px}
  .dd{display:none}.agrid{gap:20px}.sface{width:88%}.social{column-gap:40px}.stext h2{font-size:68px}
- .toy{height:auto;width:56%;right:0;top:auto;bottom:40px}.copy{max-width:330px}.copy h1,.copy h2{font-size:64px}.route{opacity:0}.tx h3{font-size:34px}}
+.copy{max-width:330px}.copy h1,.copy h2{font-size:64px}.route{opacity:0}.tx h3{font-size:34px}}
 @media(min-width:768px) and (max-width:900px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr))}.acard b{font-size:18px}}
 @media(max-width:767px){.three{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.three .tcard{flex:0 0 200px;scroll-snap-align:center}
  .page-h{font-size:min(52px,12.4vw)}.page-h .u{display:inline-block;white-space:normal}}
@@ -187,3 +187,34 @@ h1 .nw{white-space:nowrap}
 @media(max-width:767px){.foot-hero{width:120px}}
 .foot{padding-bottom:0}.foot-hero{width:250px;margin:24px 0 0}
 @media(max-width:767px){.foot-hero{width:190px}}
+/* страница героя */
+.hp-top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;min-height:700px;padding:24px var(--pad) 150px;background:var(--c);color:var(--on);clip-path:polygon(0 0,100% 0,100% calc(100% - 80px),0 100%)}
+.hp-top .crumbs{color:inherit;margin:0 0 40px}.hp-top .crumbs a{color:inherit}
+.hp-top h1{font:700 160px/.9 "Yanone Kaffeesatz";margin:0 0 30px}
+.hp-dir{font-weight:800;font-size:24px;margin:0 7px 14px}.hp-desc{font-size:22px;line-height:1.4;max-width:520px;margin:0 7px 64px}
+.hp-top .btn{margin-left:7px}.hp-top .btn.white{color:var(--ink)}
+.hp-art{justify-self:center;width:min(100%,490px);max-height:560px;object-fit:contain}
+.hd{position:absolute;display:block;background:var(--on);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
+svg.hd{background:none;fill:none;stroke:var(--on);stroke-width:3.5;stroke-dasharray:12 9;stroke-linecap:round}
+.hd.a{left:44.4%;top:107px;width:64px;height:58px}.hd.b{right:5%;top:57px;width:63px;height:72px}.hd.c{right:3.8%;top:437px;width:84px;height:80px}.hd.d{left:23%;top:477px;width:230px;height:119px}
+.hp-help{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:48px;align-items:center;padding:120px var(--pad) 70px}
+.hp-help h2{font:700 56px/1 "Yanone Kaffeesatz";margin:0 0 50px}.hp-help .u{white-space:normal}
+.hp-help ul{list-style:none;margin:0;padding:0}.hp-help li{position:relative;padding-left:34px;font-size:20px;margin-bottom:25px}
+.hp-help li::before{content:"";position:absolute;left:0;top:.62em;width:18px;height:4px;border-radius:2px;background:var(--c)}
+.hp-foto{width:100%;height:auto}.hd.e{right:5.7%;top:-10px;width:96px;height:70px;background:var(--c)}
+.hp-more{padding:40px var(--pad) 120px}.hp-more h2{position:relative;display:inline-block;font:700 64px/1 "Yanone Kaffeesatz";margin:0 0 40px}
+.hd.f{right:-78px;top:-6px;width:60px;height:62px;background:var(--tan)}
+.hgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:21px}
+.hcard{display:flex;flex-direction:column;align-items:center;aspect-ratio:194/275;padding:18px 8px 0;border-radius:24px;background:var(--c);color:var(--on);text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(51,41,31,.14);transition:transform .3s var(--ease)}
+.hcard:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.hcard b{font:700 clamp(28px,2.6vw,38px)/1 "Yanone Kaffeesatz"}.hcard small{font-size:14px;font-weight:800;margin-top:4px;line-height:1.2}
+.hcard img{width:88%;margin:auto 0}
+@media(max-width:1100px){.hgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hp-top h1{font-size:120px}}
+@media(max-width:767px){
+ .hp-top{grid-template-columns:1fr;min-height:0;padding:16px 16px 90px;clip-path:polygon(0 0,100% 0,100% calc(100% - 36px),0 100%)}
+ .hp-top .crumbs{margin-bottom:20px}.hp-top h1{font-size:88px;margin-bottom:14px}.hp-dir{font-size:20px;margin:0 0 8px}.hp-desc{font-size:17px;margin:0 0 24px}
+ .hp-top .btn{margin:0;justify-content:center}.hp-art{order:-1;width:auto;max-width:60%;max-height:200px;margin:0 0 -6px;justify-self:end}
+ .hp-tx{position:relative;z-index:1}.hd.a,.hd.d{display:none}.hd.b{top:auto;bottom:70px;right:16px;width:44px;height:50px}.hd.c{display:none}
+ .hp-help{grid-template-columns:1fr;gap:28px;padding:56px 16px 40px}.hp-help h2{font-size:40px;margin-bottom:28px}.hp-help li{font-size:17px;margin-bottom:16px}.hd.e{display:none}
+ .hp-more{padding:24px 16px 72px}.hp-more h2{font-size:44px;margin-bottom:24px}.hd.f{right:-56px;width:44px;height:46px}
+ .hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hcard b{font-size:30px}}

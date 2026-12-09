@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Герой — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8"><link rel="stylesheet" href="site.css?v=8">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main id="page"></main>
+<section class="social" id="social" aria-label="Мы в социальных сетях"></section>
+<footer class="foot" id="foot"></footer>
+<script src="common.js?v=8"></script>
+<script>
+const h=HEROES.find(x=>x.id===new URLSearchParams(location.search).get('id')),P=$('#page');
+const mk=(n,c)=>`<i class="hd ${c}" style="--m:url(img/d-${n}.svg)" aria-hidden="true"></i>`;
+if(!h)P.innerHTML='<div class="wrap"><div class="empty"><img src="img/geroy-kron.png" alt=""><h3>Не нашли такого героя</h3><p>Ссылка устарела. Все семь героев — на главной.</p><a class="btn" href="index.html#heroes">все герои <i>→</i></a></div></div>';
+else{document.title=h.name+' — герой «Дням и Чисами»';const toys=TOYS.some(t=>t.hero===h.id);
+P.innerHTML=`<section class="hp-top" style="--c:${h.block||h.c};--on:${h.on}">
+ <div class="hp-tx"><nav class="crumbs" aria-label="Путь"><a href="index.html#heroes">Герои</a><span>/ ${h.name}</span></nav>
+  <h1>${h.name}</h1><p class="hp-dir">${h.dir}</p><p class="hp-desc">${h.desc}</p>
+  <a class="btn white" href="${toys?'katalog.html?hero='+h.id:'katalog.html'}">${toys?'игрушки '+h.name:'все игрушки'} <i>→</i></a></div>
+ <img class="hp-art" src="img/hp-${h.id}-art.webp" alt="${h.name}">
+ ${mk('heart','a')}${mk('star','b')}${mk('sun','c')}<svg class="hd d" viewBox="0 0 230 119" aria-hidden="true"><path d="M228 2C214 60 150 104 2 117"/></svg>
+</section>
+<section class="hp-help" style="--c:${h.c}">
+ <div><h2><span class="u" style="--uc:${h.c}">${h.name} помогает ребёнку</span></h2><ul>${h.help.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+ <img class="hp-foto" src="img/hp-${h.id}-foto.webp" alt="Ребёнок играет, рядом ${h.name}">${mk('cloud','e')}
+</section>
+<section class="hp-more"><h2>Другие герои ${mk('flower','f')}</h2><div class="hgrid">${HEROES.filter(x=>x!==h).map(heroCard).join('')}</div></section>`;
+ $$('.u',P).forEach(u=>uo.observe(u));}
+</script>
+</body>
+</html>
