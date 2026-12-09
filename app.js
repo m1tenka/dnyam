@@ -13,18 +13,18 @@ go(0);play();
 
 /* герои: face — центр лица на рисунке (доли) и ширина лица (доля ширины) */
 const H=[
- {id:'risulya',c:'#9B6FD6',r:[-5,8],body:[87.3, 200.3, 217.7],face:[0.47, 0.47, 0.41]},
- {id:'chisami',c:'#F08AB4',r:[3,0],body:[123.0, 174.3, 194.0],face:[0.49, 0.59, 0.26]},
- {id:'pasibs',c:'#5FB98E',r:[-2,6],body:[106.3, 170.3, 204.0],face:[0.48, 0.38, 0.55]},
- {id:'dnyam',c:'#48A2FB',r:[4,-4],body:[139.0, 217.0, 148.3],face:[0.48, 0.36, 0.67]},
- {id:'pryzh',c:'#F4C33F',r:[-3,4],body:[145.0, 227.0, 149.3],face:[0.46, 0.44, 0.56]},
- {id:'kron',c:'#F2994A',r:[2,-2],body:[141.0, 169.0, 150.3],face:[0.44, 0.38, 0.4]},
- {id:'vosneka',c:'#D8C29B',r:[-4,6],body:[101.7, 217.3, 184.3],face:[0.69, 0.5, 0.38]}
+ {id:'risulya',c:'#9B6FD6',r:[-5,8],body:[101,214,209],fb:[40.5,156.7,209,186.5],face:[0.42,0.42,0.42]},
+ {id:'chisami',c:'#F08AB4',r:[3,0],body:[120,157,192],fb:[29,84,261,281],face:[0.38,0.62,0.3]},
+ {id:'pasibs', c:'#5FB98E',r:[-2,6],body:[72,124,258],fb:[-15,138,320,224],face:[0.45,0.42,0.42]},
+ {id:'dnyam',  c:'#48A2FB',r:[4,-4],body:[124,202,194],fb:[22,153.9,247,180],face:[0.48,0.4,0.55]},
+ {id:'pryzh',  c:'#F4C33F',r:[-3,4],body:[145,191,170],fb:[42,164,206,172],face:[0.45,0.38,0.32]},
+ {id:'kron',   c:'#F2994A',r:[2,-2],body:[145,177,153],fb:[75,131,165,210],face:[0.5,0.37,0.4]},
+ {id:'vosneka',c:'#FCE7C5',r:[-4,6],body:[100,202,228.6],fb:[40.5,165.3,209,169.4],face:[0.48,0.42,0.5]}
 ].map(g=>({...HEROES.find(h=>h.id===g.id),...g}));
 const fan=$('#heroes');
-fan.innerHTML=H.map((h,i)=>`<div class="slot" style="--z:${i};--c:${h.c};--on:${h.on};--r:${h.r[0]}deg;--y:${h.r[1]}px;--ox:${h.face[0]*100}%;--oy:${h.face[1]*100}%;--bx:${h.body[0]/2.9}%;--by:${h.body[1]/4.1}%;--bw:${h.body[2]/2.9}%"><a class="card" href="geroy.html?id=${h.id}">
+fan.innerHTML=H.map((h,i)=>`<div class="slot" style="--z:${i};--c:${h.c};--on:${h.on};--r:${h.r[0]}deg;--y:${h.r[1]}px;--ox:${h.face[0]*100}%;--oy:${h.face[1]*100}%;--bx:${h.body[0]/2.9}%;--by:${h.body[1]/4.1}%;--bw:${h.body[2]/2.9}%;--fl:${(h.fb[0]+h.fb[2]/2)/2.9}%;--ft:${(h.fb[1]+h.fb[3]/2)/4.1}%;--fw:${h.fb[2]/2.9}%"><a class="card" href="geroy.html?id=${h.id}">
  <span class="txt"><span class="name">${h.name}</span><span class="dir">${h.dir}</span><span class="desc">${h.desc}</span></span>
- <img class="face" src="img/face-${h.id}.png" alt=""><img class="body" src="img/geroy-${h.id}.png" alt=""><span class="more">игрушки героя →</span></a></div>`).join('');
+ <span class="fc"><img class="face" src="img/face-${h.id}.png" alt=""></span><img class="body" src="img/card-${h.id}.webp" alt=""><span class="more">игрушки героя →</span></a></div>`).join('');
 /* пунктирные кольца статей */
 $$('.circles span').forEach(e=>e.insertAdjacentHTML('beforeend','<svg viewBox="0 0 224 224" aria-hidden="true"><circle cx="112" cy="112" r="109"/></svg>'));
 const slots=$$('.slot');
