@@ -193,7 +193,7 @@ h1 .nw{white-space:nowrap}
 .hp-top h1{font:700 160px/.9 "Yanone Kaffeesatz";margin:0 0 30px}
 .hp-dir{font-weight:800;font-size:24px;margin:0 7px 14px}.hp-desc{font-size:22px;line-height:1.4;max-width:520px;margin:0 7px 64px}
 .hp-top .btn{margin-left:7px}.hp-top .btn.white{color:var(--ink)}
-.hp-art{justify-self:center;width:min(100%,490px);max-height:560px;object-fit:contain}
+.hp-art{justify-self:center;width:min(100%,var(--aw,490px));height:auto}
 .hd{position:absolute;display:block;background:var(--on);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
 svg.hd{background:none;fill:none;stroke:var(--on);stroke-width:3.5;stroke-dasharray:12 9;stroke-linecap:round}
 .hd.a{left:44.4%;top:107px;width:64px;height:58px}.hd.b{right:5%;top:57px;width:63px;height:72px}.hd.c{right:3.8%;top:437px;width:84px;height:80px}.hd.d{left:23%;top:477px;width:230px;height:119px}
@@ -220,3 +220,4 @@ svg.hd{background:none;fill:none;stroke:var(--on);stroke-width:3.5;stroke-dashar
  .hp-more{padding:24px 16px 72px}.hp-more h2{font-size:44px;margin-bottom:24px}.hd.f{right:-56px;width:44px;height:46px}
  .hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hcard b{font-size:34px}.hcard small{font-size:14px}}
 .fc{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.btn.ink::before{background:var(--ink)}.hp-top .btn.ink{color:#fff}

@@ -7,24 +7,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12"><link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="style.css?v=13"><link rel="stylesheet" href="site.css?v=13">
 </head>
 <body class="inner">
 <header class="top" id="top"></header>
 <main id="page"></main>
 <section class="social" id="social" aria-label="Мы в социальных сетях"></section>
 <footer class="foot" id="foot"></footer>
-<script src="common.js?v=12"></script>
+<script src="common.js?v=13"></script>
 <script>
 const h=HEROES.find(x=>x.id===new URLSearchParams(location.search).get('id')),P=$('#page');
+const AW={dnyam:490,chisami:413,pasibs:485,risulya:469,pryzh:316,kron:353,vosneka:435}; // ширина рисунка в макете 863:2240
 const mk=(n,c)=>`<i class="hd ${c}" style="--m:url(img/d-${n}.svg)" aria-hidden="true"></i>`;
 if(!h)P.innerHTML='<div class="wrap"><div class="empty"><img src="img/geroy-kron.png" alt=""><h3>Не нашли такого героя</h3><p>Ссылка устарела. Все семь героев — на главной.</p><a class="btn" href="index.html#heroes">все герои <i>→</i></a></div></div>';
-else{document.title=h.name+' — герой «Дням и Чисами»';const toys=TOYS.some(t=>t.hero===h.id);
+else{document.title=h.name+' — герой «Дням и Чисами»';const toys=!['pryzh','vosneka'].includes(h.id); // как в макете 863:2240
 P.innerHTML=`<section class="hp-top" style="--c:${h.block||h.c};--on:${h.on}">
  <div class="hp-tx"><nav class="crumbs" aria-label="Путь"><a href="index.html#heroes">Герои</a><span>/ ${h.name}</span></nav>
   <h1>${h.name}</h1><p class="hp-dir">${h.dir}</p><p class="hp-desc">${h.desc}</p>
-  <a class="btn white" href="${toys?'katalog.html?hero='+h.id:'katalog.html'}">${toys?'игрушки '+h.name:'все игрушки'} <i>→</i></a></div>
- <img class="hp-art" src="img/hp-${h.id}-art.webp" alt="${h.name}">
+  <a class="btn ${toys?'white':'ink'}" href="${toys?'katalog.html?hero='+h.id:'katalog.html'}">${toys?'игрушки '+h.name:'все игрушки'} <i>→</i></a></div>
+ <img class="hp-art" style="--aw:${AW[h.id]}px" src="img/hp-${h.id}-art.webp" alt="${h.name}">
  ${mk('heart','a')}${mk('star','b')}${mk('sun','c')}<svg class="hd d" viewBox="0 0 230 119" aria-hidden="true"><path d="M228 2C214 60 150 104 2 117"/></svg>
 </section>
 <section class="hp-help" style="--c:${h.c}">
