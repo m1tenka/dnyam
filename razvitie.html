@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="site.css?v=11">
 </head>
 <body class="inner">
 <header class="top" id="top"></header>
@@ -19,7 +19,7 @@
 </main>
 <section class="social" id="social" aria-label="Мы в социальных сетях"></section>
 <footer class="foot" id="foot"></footer>
-<script src="common.js?v=10"></script>
+<script src="common.js?v=11"></script>
 <script>
 const K=['все','логика','эмоции','воображение','самостоятельность','дружба'];
 const show=k=>{const r=ARTS.filter(a=>k==='все'||a.k===k);$('#grid').innerHTML=r.length?r.map(artCard).join(''):`<div class="empty"><img src="img/geroy-risulya.png" alt=""><h3>Статьи про это уже пишем</h3><p>А пока почитайте про эмоции и логику.</p><button type="button" class="btn" onclick="show('все')" style="border:0;background:none;font:800 18px Nunito;cursor:pointer">все статьи <i>→</i></button></div>`;$$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));};
