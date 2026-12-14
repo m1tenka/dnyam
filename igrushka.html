@@ -7,29 +7,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
+<link rel="stylesheet" href="style.css?v=wb1"><link rel="stylesheet" href="site.css?v=wb1"><link rel="stylesheet" href="shop.css?v=wb1"><link rel="stylesheet" href="wb.css?v=wb1">
 </head>
 <body class="inner">
 <header class="top" id="top"></header>
 <main class="wrap"><div id="page"></div></main>
 <section class="social" id="social" aria-label="Мы в социальных сетях"></section>
 <footer class="foot" id="foot"></footer>
-<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
+<script src="common.js?v=wb1"></script>
 <script>
 const t=TOYS.find(x=>x.id===new URLSearchParams(location.search).get('id')),P=$('#page');
-if(!t)P.innerHTML='<div class="empty"><img src="img/geroy-kron.png" alt=""><h3>Не нашли такую игрушку</h3><p>Ссылка устарела или игрушка переехала.</p><a class="btn" href="katalog.html">в каталог <i>→</i></a></div>';
-else{document.title=t.full+' — Дням и Чисами';const [hn,hd]=NAMES[t.hero],ph=[t.img,...t.photos];
+if(!t)P.innerHTML=emptyBox('geroy-kron.png','Не нашли такую игрушку','Ссылка устарела или игрушка переехала.','в каталог','katalog.html');
+else{document.title=t.full+' — Дням и Чисами';const ph=t.photos,hl=t.hero?NAMES[t.hero]:null;
 P.innerHTML=`<nav class="crumbs" aria-label="Путь"><a href="katalog.html">Каталог</a><span>/</span><a href="katalog.html?cat=${encodeURIComponent(t.cat)}">${t.cat}</a><span>/ ${t.name}</span></nav>
-<div class="toy-page" style="--c:${t.c}"><div><div class="show" id="show"><img src="${pic(t.img)}" alt="${t.full}"></div>${ph.length>1?`<div class="thumbs">${ph.map((p,i)=>`<button type="button" aria-label="Фото ${i+1}" aria-pressed="${!i}"><img src="${pic(p)}" alt=""></button>`).join('')}</div>`:''}</div>
-<div class="about-toy"><p class="meta">${t.cat} · ${t.age}</p><h1>${t.full.replace(/«.*»/,m=>`<span class="nw">${m}</span>`)}</h1><p class="rate">${rate(t)}</p>
-<a class="hero-line" href="geroy.html?id=${t.hero}"><img src="img/geroy-${t.hero}.png" alt=""><span><b>Герой набора: ${hn}</b><small>${hd}</small></span></a><p>${t.text}</p>
-<div class="buy-big"><b class="price">${rub(t.price)}</b><span class="stock${t.stock?'':' no'}">${!t.stock?'нет в наличии, скоро привезём':t.stock<5?`осталось ${t.stock} шт.`:'в наличии'}</span>${t.stock?bigBtn(t):''}</div><p class="note">Доставка по России: пункт СДЭК, курьер или Почта. <a href="info.html?p=dostavka">Сроки и цены</a></p>
+<div class="toy-page" style="--c:${t.c}"><div><div class="show photo" id="show"><img src="${ph[0]}" alt="${esc(t.full)}"></div><div class="thumbs">${t.thumbs.map((p,i)=>`<button type="button" aria-label="Фото ${i+1}" aria-pressed="${!i}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div></div>
+<div class="about-toy"><p class="meta">${t.type} · ${t.age}</p><h1>${t.full.replace(/«.*»/,m=>`<span class="nw">${m}</span>`)}</h1>
+${hl?`<a class="hero-line" href="geroy.html?id=${t.hero}"><img src="img/geroy-${t.hero}.png" alt=""><span><b>Герой набора: ${hl[0]}</b><small>${hl[1]}</small></span></a>`:''}<p>${esc(t.text)}</p>
+<div class="buy-big">${addBtn(t).replace('class="btn wb"','class="btn"').replace('<span class="k">купить </span>на Wildberries','купить на Wildberries <i>→</i>')}</div><p class="note">Цену, наличие и доставку смотрите на Wildberries.</p>
 <h2>Чему учит</h2><ul>${t.learn.map(l=>`<li>${l}</li>`).join('')}</ul>
-<dl><dt>Возраст</dt><dd>${t.age}</dd><dt>Материал</dt><dd>${t.mat}</dd><dt>В наборе</dt><dd>${t.set}</dd></dl></div></div>
+<h2>Характеристики</h2><dl>${t.opts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v.replace(/; /g,', '))}</dd>`).join('')}</dl></div></div>
+<h2 class="sec-h">Описание</h2><div class="desc article">${prose(t.desc)}</div>
 <h2 class="sec-h">Как играть и что развивать</h2><div class="agrid">${ARTS.slice(0,3).map(artCard).join('')}</div>
-<h2 class="sec-h">Ещё игрушки</h2><div class="tgrid three">${TOYS.filter(x=>x!==t).map(toyCard).join('')}</div>`;
-if(t.stock)mbar(`<p><small>${t.full}</small><b>${rub(t.price)}</b></p>${bigBtn(t)}`);
-$$('.thumbs button').forEach((b,i)=>b.onclick=()=>{$$('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#show').classList.toggle('photo',i>0);$('#show img').src=pic(ph[i]);});}
+<h2 class="sec-h">Ещё игрушки</h2><div class="tgrid three">${TOYS.filter(x=>x!==t).slice(0,3).map(toyCard).join('')}</div>`;
+mbar(`<a class="btn" href="${WB(t)}" target="_blank" rel="noopener">купить на Wildberries</a>`);
+$$('.thumbs button').forEach((b,i)=>b.onclick=()=>{$$('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#show img').src=ph[i];});}
 </script>
 </body>
 </html>
