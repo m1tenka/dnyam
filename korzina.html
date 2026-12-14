@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Корзина — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap"><h1 class="page-h"><span class="u">Корзина</span></h1><div id="page" class="shop" aria-live="polite"></div></main>
+<footer class="foot" id="foot"></footer>
+<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
+<script>
+const P=$('#page');
+function draw(){const rows=API.cart().map(i=>({...i,t:TOYS.find(x=>x.id===i.id)}));
+ if(!rows.length){P.innerHTML=emptyBox('chisami-shar.gif','В корзине пусто','Загляните в каталог: там игрушки для любого возраста.','в каталог','katalog.html');$('.mbar')?.remove();return;}
+ const sum=rows.reduce((s,r)=>s+r.qty*r.t.price,0),n=cartQty();
+ P.innerHTML=`<div class="lines">${rows.map(r=>`<article class="line" style="--c:${r.t.c}"><a class="limg" href="igrushka.html?id=${r.t.id}" tabindex="-1"><img src="${pic(r.t.img)}" alt=""></a>
+  <div class="lname"><a href="igrushka.html?id=${r.t.id}">${r.t.full}</a><small>${rub(r.t.price)} за штуку</small>${r.qty>=r.t.stock?'<small class="left">больше нет на складе</small>':''}</div>
+  <div class="step" role="group" aria-label="Количество: ${r.t.full}"><button type="button" data-q="${r.t.id}" data-d="-1" aria-label="Меньше" ${r.qty<=1?'disabled':''}>−</button><output>${r.qty}</output><button type="button" data-q="${r.t.id}" data-d="1" aria-label="Больше" ${r.qty>=r.t.stock?'disabled':''}>+</button></div>
+  <b class="lsum">${rub(r.qty*r.t.price)}</b><button class="link rm" type="button" data-rm="${r.t.id}" aria-label="Убрать из корзины: ${r.t.full}">убрать</button></article>`).join('')}</div>
+ <aside class="total"><dl><dt>${goods(n)}</dt><dd>${rub(sum)}</dd><dt>Доставка</dt><dd>на следующем шаге</dd></dl><p class="tsum"><span>Итого</span><b>${rub(sum)}</b></p><a class="btn" href="oformlenie.html">оформить заказ <i>→</i></a></aside>`;
+ mbar(`<p><small>${goods(n)}</small><b>${rub(sum)}</b></p><a class="btn" href="oformlenie.html">оформить <i>→</i></a>`);}
+P.onclick=e=>{const q=e.target.closest('[data-q]'),rm=e.target.closest('[data-rm]');
+ if(q){const i=API.cart().find(x=>x.id===q.dataset.q);API.cartSet(i.id,i.qty+ +q.dataset.d);$(`[data-q="${i.id}"][data-d="${q.dataset.d}"]`)?.focus();}
+ if(rm){const t=TOYS.find(x=>x.id===rm.dataset.rm);API.cartSet(t.id,0);say.textContent='Убрали: '+t.full;}};
+addEventListener('cart',draw);draw();
+</script>
+</body>
+</html>

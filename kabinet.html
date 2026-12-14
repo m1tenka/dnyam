@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Личный кабинет — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap"><h1 class="page-h left">Кабинет</h1><p class="who" id="me"></p><nav class="tabs" aria-label="Разделы кабинета"><a href="#zakazy">Заказы</a><a href="#adresa">Адреса</a><a href="#profil">Профиль</a></nav><div id="page" class="shop" aria-live="polite"></div></main>
+<footer class="foot" id="foot"></footer>
+<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
+<script>
+const P=$('#page'),u=API.meNow();
+if(!u)location.replace('vhod.html?next=kabinet.html');
+const when=d=>new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const plate=s=>`<span class="st ${s}">${STATUS[s]}</span>`;
+const V={
+ async zakazy(){const l=await API.orders();
+  return l.length?`<div class="orders">${l.map(o=>`<a class="orow" href="zakaz.html?id=${o.id}"><span class="onum"><b>${o.number}</b><small>${when(o.date)}</small></span>${plate(o.status)}<span class="othumbs">${o.items.slice(0,3).map(i=>`<img src="${pic(i.img)}" alt="">`).join('')}</span><b class="osum">${rub(o.sum)}</b></a>`).join('')}</div>`
+   :emptyBox('geroy-pasibs.png','Заказов пока нет','Выберите игрушку, и заказ появится здесь.','в каталог','katalog.html');},
+ async adresa(){const l=await API.addresses();
+  return `${l.length?`<ul class="addr">${l.map(a=>`<li><span><b>${esc(a.city)}</b>${esc(a.place)}</span><button class="link" type="button" data-del="${a.id}">удалить</button></li>`).join('')}</ul>`:'<p class="lead left">Сохранённых адресов нет. Добавьте, и при заказе не придётся вводить его заново.</p>'}
+  <form class="form" id="add" novalidate><h2>Новый адрес</h2>${field('city','Город','autocomplete="address-level2"')}${field('place','Улица, дом, квартира','autocomplete="street-address"')}<button class="btn" type="submit">сохранить адрес <i>→</i></button></form>`;},
+ async profil(){const m=await API.me();
+  return `<form class="form" id="prof" novalidate><p class="sent">Телефон <b class="nw">${showPhone(m.phone)}</b>. Сменить номер можно через поддержку.</p>
+  ${field('name','Имя и фамилия','autocomplete="name"')}${field('email','Почта','type="email" autocomplete="email"','Необязательно. Пришлём туда чеки и новости о новых игрушках, если захотите.')}
+  <button class="btn" type="submit">сохранить <i>→</i></button><p class="ok" role="status"></p></form><button class="link bye" type="button" id="out">Выйти из кабинета</button>`;}};
+async function show(){const tab=V[location.hash.slice(1)]?location.hash.slice(1):'zakazy';
+ $$('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+tab));P.innerHTML=skel(3);
+ try{P.innerHTML=await V[tab]();}catch(e){if(e.status===401)return location.replace('vhod.html?next=kabinet.html');return fail(P,e,show);}
+ if(tab==='profil'){const m=API.meNow();$('#name').value=m.name||'';$('#email').value=m.email||'';
+  $('#prof').onsubmit=async e=>{e.preventDefault();const em=$('#email').value.trim();if(em&&!/^\S+@\S+\.\S+$/.test(em))return bad('email','Проверьте почту: нужен вид name@mail.ru');bad('email');
+   await API.saveProfile({name:$('#name').value.trim(),email:em});$('.ok').textContent='Сохранили';me();};
+  $('#out').onclick=async()=>{await API.logout();location.href='index.html';};}
+ if(tab==='adresa'){P.onclick=async e=>{const d=e.target.closest('[data-del]');if(d){await API.removeAddress(+d.dataset.del);show();}};
+  $('#add').onsubmit=async e=>{e.preventDefault();let ok=true;for(const[id,m]of[['city','Укажите город'],['place','Укажите улицу и дом']])if(!$('#'+id).value.trim()){bad(id,m);ok=false;}else bad(id);
+   if(ok){await API.addAddress({city:$('#city').value.trim(),place:$('#place').value.trim()});show();}};}}
+const me=()=>{const m=API.meNow();if(m)$('#me').innerHTML=`${m.name?esc(m.name)+', ':''}<span class="nw">${showPhone(m.phone)}</span>`;};
+if(u){me();addEventListener('hashchange',show);show();}
+</script>
+</body>
+</html>

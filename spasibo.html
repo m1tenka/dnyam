@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заказ оформлен — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap narrow"><div id="page" class="thanks" aria-live="polite"></div></main>
+<footer class="foot" id="foot"></footer>
+<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
+<script>
+const q=new URLSearchParams(location.search),P=$('#page');
+/* ЗАГЛУШКА: «оплатить ещё раз» должен вести на новый адрес оплаты (payUrl) от сервера */
+async function show(){P.innerHTML=skel(2);let o;
+ try{o=await API.order(q.get('id'));}catch(e){if(e.status===404)return P.innerHTML=emptyBox('geroy-kron.png','Не нашли такой заказ','Если вы оплатили, заказ уже в кабинете.','мои заказы','kabinet.html');return fail(P,e,show);}
+ P.innerHTML=q.get('pay')==='fail'
+  ?`<img src="img/geroy-chisami.png" alt=""><h1>Оплата не прошла</h1><p>Заказ ${o.number} сохранили, деньги не списали. Попробуйте ещё раз или выберите СБП.</p><a class="btn" href="spasibo.html?id=${o.id}">оплатить ещё раз <i>→</i></a>`
+  :`<img src="img/geroy-pasibs.png" alt=""><h1>Спасибо за заказ!</h1><p>Заказ <b>${o.number}</b> на ${rub(o.sum)} принят. Пришлём смс, когда передадим его в доставку.</p><a class="btn" href="zakaz.html?id=${o.id}">смотреть заказ <i>→</i></a><a class="link-big" href="katalog.html">вернуться в каталог</a>`;}
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оформление заказа — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap"><nav class="crumbs" aria-label="Путь"><a href="korzina.html">Корзина</a><span>/ оформление</span></nav><h1 class="page-h left">Оформление</h1><div id="page" class="shop"></div></main>
+<footer class="foot" id="foot"></footer>
+<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
+<script>
+const P=$('#page'),rows=API.cart().map(i=>({...i,t:TOYS.find(x=>x.id===i.id)})),goodsSum=rows.reduce((s,r)=>s+r.qty*r.t.price,0);
+let user=API.meNow(),opts=[],dl=null,pay='card';
+const opt=(name,id,title,note,price,on)=>`<label class="opt"><input type="radio" name="${name}" value="${id}" ${on?'checked':''}><span><b>${title}</b><small>${note}</small></span>${price!==''?`<em>${price}</em>`:''}</label>`;
+const total=()=>goodsSum+(dl?dl.price:0),payTxt=()=>`оплатить ${rub(total())}`;
+function sums(){$('#dlsum').textContent=dl?rub(dl.price):'—';$('#tsum').textContent=rub(total());$('#tpay').firstChild.textContent=payTxt()+' ';$('#msum').textContent=rub(total());}
+function who(){const box=$('#who');
+ if(user){box.innerHTML=`<p class="sent">Телефон <b class="nw">${showPhone(user.phone)}</b> подтверждён.</p>`;$('#name').value||=user.name||'';return;}
+ phoneLogin(box,u=>{user=u;who();bad('who');fill();},{quiet:true});}
+/* подставляем первый сохранённый адрес, чтобы не вводить заново */
+async function fill(){if(!user||$('#city').value)return;try{const a=(await API.addresses())[0];if(a&&!$('#city').value){$('#city').value=a.city;const p=$('#place');if(p&&!p.value&&dl?.needs==='address')p.value=a.place;}}catch{}}
+let was='';function where(){const w=$('#where'),old=$('#place')?.value||'';if(!dl)return w.innerHTML='';const keep=was===dl.needs;was=dl.needs;
+ w.innerHTML=dl.needs==='point'?field('place','Пункт выдачи','autocomplete="off" placeholder="Адрес пункта"','Выберите удобный пункт рядом с домом.')
+  :field('place','Улица, дом, квартира','autocomplete="street-address"');if(keep)$('#place').value=old;} // адрес не стираем, если тип места тот же
+if(!rows.length)P.innerHTML=emptyBox('chisami-shar.gif','Оформлять пока нечего','Корзина пустая. Выберите игрушку в каталоге.','в каталог','katalog.html');
+else{
+ P.innerHTML=`<div class="ofs"><section><h2>Получатель</h2><div id="who"></div><p class="err" id="who-e" hidden></p>${field('name','Имя и фамилия','autocomplete="name"','Как в паспорте: по ним выдают заказ в пункте.')}</section>
+ <form id="order" novalidate>
+ <section><h2>Доставка</h2>${field('city','Город','autocomplete="address-level2"')}<div id="dl" class="opts">${skel(3)}</div><div id="where"></div></section>
+ <section><h2>Оплата</h2><div class="opts">${opt('pay','card','Картой онлайн','Мир, Visa, Mastercard','',1)}${opt('pay','sbp','По СБП','через приложение банка','',0)}</div><p class="hint">Чек придёт в смс на ваш номер.</p></section>
+ <section>${field('comment','Комментарий к заказу','autocomplete="off"','Необязательно. Например, удобное время звонка курьера.')}
+ <label class="agree"><input type="checkbox" id="ok"><span>Соглашаюсь с <a href="info.html?p=oferta">офертой</a> и даю согласие на <a href="info.html?p=politika">обработку персональных данных</a></span></label><p class="err" id="ok-e" hidden></p></section>
+ </form></div>
+ <aside class="total"><ul class="mini">${rows.map(r=>`<li><img src="${pic(r.t.img)}" alt=""><span>${r.t.full}<small>${r.qty} шт.</small></span><b>${rub(r.qty*r.t.price)}</b></li>`).join('')}</ul>
+ <dl><dt>${goods(cartQty())}</dt><dd>${rub(goodsSum)}</dd><dt>Доставка</dt><dd id="dlsum">—</dd></dl><p class="tsum"><span>Итого</span><b id="tsum"></b></p>
+ <button class="btn" type="submit" form="order" id="tpay">${payTxt()} <i>→</i></button><p class="hint">После оплаты вернём вас на сайт.</p></aside>`;
+ mbar(`<p><small>Итого</small><b id="msum"></b></p><button class="btn" type="submit" form="order">оплатить <i>→</i></button>`);
+ who();
+ const loadDl=async()=>{ // смена города не сбрасывает выбранный способ
+ const box=$('#dl');box.innerHTML=skel(3);
+  try{opts=await API.delivery($('#city').value);dl=opts.find(o=>o.id===dl?.id)||opts[0];box.innerHTML=opts.map(o=>opt('dl',o.id,o.name,o.note,rub(o.price),o===dl)).join('');where();sums();}
+  catch(e){box.innerHTML=`<p class="err">Не получилось посчитать доставку. <button class="link" type="button">Повторить</button></p>`;$('button',box).onclick=loadDl;}};
+ loadDl().then(fill);$('#city').addEventListener('change',loadDl);
+ $('.ofs').addEventListener('change',e=>{if(e.target.name==='dl'){dl=opts.find(o=>o.id===e.target.value);where();}if(e.target.name==='pay')pay=e.target.value;sums();});
+ $('#order').onsubmit=async e=>{e.preventDefault();
+  const req=[['place','Укажите, куда привезти'],['city','Укажите город'],['name','Напишите имя и фамилию получателя']];let ok=true;
+  if(!$('#ok').checked){bad('ok','Без согласия не можем оформить заказ');ok=false;}else bad('ok');
+  for(const[id,m]of req){if($('#'+id)&&!$('#'+id).value.trim()){bad(id,m);ok=false;}else if($('#'+id))bad(id);}
+  if(!user){bad('who','Подтвердите номер: на него придёт статус заказа');$('#ph')?.focus();ok=false;}
+  if(!dl){ok=false;}if(!ok)return;
+  $$('[form=order]').forEach(b=>b.disabled=true);$('#tpay').firstChild.textContent='отправляем… ';
+  try{const r=await API.createOrder({items:rows.map(r=>({id:r.id,qty:r.qty,price:r.t.price,name:r.t.full,img:r.t.img})),sum:total(),phone:user.phone,name:$('#name').value.trim(),
+   delivery:{id:dl.id,name:dl.name,price:dl.price,needs:dl.needs,city:$('#city').value.trim(),place:$('#place').value.trim()},pay,comment:$('#comment').value.trim()});
+   location.href=r.payUrl||'spasibo.html?id='+r.id;}
+  catch(x){$$('[form=order]').forEach(b=>b.disabled=false);sums();bad('ok',x.message+'. Заказ не создан, попробуйте ещё раз');}};
+}
+</script>
+</body>
+</html>

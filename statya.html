@@ -7,18 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14"><link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
 </head>
 <body class="inner">
 <header class="top" id="top"></header>
 <main class="wrap"><div id="page"></div></main>
 <section class="social" id="social" aria-label="Мы в социальных сетях"></section>
 <footer class="foot" id="foot"></footer>
-<script src="common.js?v=14"></script>
+<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
 <script>
 const id=new URLSearchParams(location.search).get('id')||'logika',a=ARTS.find(x=>x.id===id),P=$('#page'),more=`<h2 class="sec-h">Ещё по теме</h2><div class="agrid">${ARTS.filter(x=>x!==a).slice(0,3).map(artCard).join('')}</div>`;
 if(a)document.title=a.t+' — Дням и Чисами';
-if(!a||!a.ready)P.innerHTML=`<div class="empty"><img src="img/geroy-risulya.png" alt=""><h3>${a?'Эту статью ещё пишем':'Эта статья куда-то убежала'}</h3><p>${a?a.t:'Ссылка устарела или статья переехала.'}</p><a class="btn" href="razvitie.html">все статьи <i>→</i></a></div>`+more;
+if(a&&a.body)P.innerHTML=`<article class="article"><nav class="crumbs" aria-label="Путь"><a href="razvitie.html">Развитие</a><span>/</span><a href="razvitie.html?k=${encodeURIComponent(a.k)}">${esc(a.k)}</a></nav><p class="meta">${esc(a.k)} · ${esc(a.m)}</p><h1>${esc(a.t)}</h1></article>${a.img?`<div class="cover photo"><img src="${pic(a.img)}" alt=""></div>`:''}<article class="article">${prose(a.body)}</article>${more}`;
+else if(!a||!a.ready)P.innerHTML=`<div class="empty"><img src="img/geroy-risulya.png" alt=""><h3>${a?'Эту статью ещё пишем':'Эта статья куда-то убежала'}</h3><p>${a?a.t:'Ссылка устарела или статья переехала.'}</p><a class="btn" href="razvitie.html">все статьи <i>→</i></a></div>`+more;
 else P.innerHTML=`<article class="article"><nav class="crumbs" aria-label="Путь"><a href="razvitie.html">Развитие</a><span>/</span><a href="razvitie.html?k=${encodeURIComponent(a.k)}">${a.k}</a></nav><p class="meta">${a.k} · ${a.m} · от 3 лет</p><h1>${a.t}</h1><p class="lead">Логика у маленьких детей растёт не из прописей, а из игры руками: сравнить, разложить, построить и проверить. Вот пять заданий, для которых хватит одного набора и десяти минут.</p></article>
 <div class="cover"><img class="h" src="img/geroy-dnyam.png" alt="Дням"><img class="t" src="img/balansir-chisto.webp" alt="Балансир «Кошки-мышки»"></div>
 <article class="article"><h2>Разложи по цвету</h2><p>Попросите собрать все жёлтые детали в одну кучку, а серые в другую. Потом поменяйтесь ролями: пусть ребёнок даёт задание вам.</p>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заказ — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap"><div id="page" class="shop" aria-live="polite"></div></main>
+<footer class="foot" id="foot"></footer>
+<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
+<script>
+const P=$('#page'),id=new URLSearchParams(location.search).get('id');
+const STEPS0=['paid','packing','shipped','ready','done'];
+async function show(){P.innerHTML=skel(4);let o;
+ try{o=await API.order(id);}catch(e){if(e.status===404)return P.innerHTML=emptyBox('geroy-kron.png','Не нашли такой заказ','Проверьте ссылку или откройте список заказов в кабинете.','мои заказы','kabinet.html');return fail(P,e,show);}
+ document.title=`Заказ ${o.number} — Дням и Чисами`;
+ const STEPS=o.delivery.id==='courier'?STEPS0.filter(s=>s!=='ready'):STEPS0,at=STEPS.indexOf(o.status),closed=['done','cancelled'].includes(o.status); // курьер везёт к двери: шага «можно забрать» нет
+ P.innerHTML=`<nav class="crumbs" aria-label="Путь"><a href="kabinet.html">Кабинет</a><span>/ заказ ${o.number}</span></nav>
+ <h1 class="page-h left">Заказ ${o.number}</h1><p class="who">от ${new Date(o.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})} · <span class="st ${o.status}">${STATUS[o.status]}</span></p>
+ <div class="order-grid"><div>
+ ${at>=0?`<ol class="path">${STEPS.map((s,i)=>`<li class="${i<at?'was':i===at?'now':''}"${i===at?' aria-current="step"':''}>${STATUS[s]}</li>`).join('')}</ol>`:''}
+ <p class="track">${o.track?`Трек-номер: <b>${esc(o.track)}</b>. По нему можно следить за посылкой на сайте службы доставки.`:['shipped','ready'].includes(o.status)?'Заказ передан в доставку. Трек-номер пришлём в смс.':closed?'':'Трек-номер появится, когда передадим заказ в доставку. Пришлём его в смс.'}</p>
+ <div class="lines">${o.items.map(i=>`<article class="line"><span class="limg"><img src="${pic(i.img)}" alt=""></span><div class="lname"><a href="igrushka.html?id=${i.id}">${i.name}</a><small>${i.qty} шт. × ${rub(i.price)}</small></div><b class="lsum">${rub(i.qty*i.price)}</b></article>`).join('')}</div></div>
+ <aside class="total"><dl><dt>Получатель</dt><dd>${esc(o.name)}</dd><dt>Доставка</dt><dd>${o.delivery.name}, ${rub(o.delivery.price)}<br><small>${esc(o.delivery.city)}, ${esc(o.delivery.place)}</small></dd><dt>Оплата</dt><dd>${o.pay==='sbp'?'по СБП':'картой онлайн'}</dd></dl>
+ <p class="tsum"><span>Итого</span><b>${rub(o.sum)}</b></p><button class="${closed?'btn':'order sms'}" type="button" id="again"><span>повторить заказ <i>→</i></span></button><p class="hint">Вопрос по заказу? Напишите нам: <mark>заполнить контакт поддержки</mark></p></aside></div>`;
+ $('#again').onclick=()=>{o.items.forEach(i=>API.cartSet(i.id,(API.cart().find(c=>c.id===i.id)?.qty||0)+i.qty));location.href='korzina.html';};}
+show();
+</script>
+</body>
+</html>

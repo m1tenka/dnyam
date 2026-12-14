@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Покупателям — Дням и Чисами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Yanone+Kaffeesatz:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="site.css?v=28"><link rel="stylesheet" href="shop.css?v=28">
+</head>
+<body class="inner">
+<header class="top" id="top"></header>
+<main class="wrap"><article class="article info" id="page"></article></main>
+<footer class="foot" id="foot"></footer>
+<script src="api.js?v=28"></script><script src="common.js?v=28"></script><script src="shop.js?v=28"></script>
+<script>
+const T={
+ dostavka:['Доставка и оплата',[['Как доставляем','Пункты выдачи СДЭК, курьер до двери и Почта России. Точную цену и срок покажем при оформлении, когда вы укажете город.','заполнить: из какого города отправляем и через сколько дней после оплаты'],
+  ['Оплата','Картой онлайн или по СБП. Чек придёт в смс на номер, который вы указали.','заполнить: платёжный сервис и есть ли оплата при получении']]],
+ vozvrat:['Возврат и обмен',[['Если игрушка не подошла','','заполнить: сроки и условия возврата, как вернуть деньги'],['Если пришёл брак','','заполнить: что делать покупателю и куда писать']]],
+ oferta:['Оферта',[['','','текст договора-оферты готовит юрист']]],
+ politika:['Персональные данные',[['','','политику обработки персональных данных готовит юрист: какие данные собираем (телефон, имя, адрес), зачем и сколько храним']]]};
+const q=new URLSearchParams(location.search),t=T[q.get('p')],P=$('#page');
+if(!t)P.innerHTML=emptyBox('geroy-kron.png','Такой страницы нет','Возможно, ссылка устарела.','на главную','index.html');
+else if(SHOP.pages?.[q.get('p')]){document.title=t[0]+' — Дням и Чисами';P.innerHTML=`<h1 class="page-h"><span class="u">${t[0]}</span></h1>${prose(SHOP.pages[q.get('p')])}`;}
+else{document.title=t[0]+' — Дням и Чисами';P.innerHTML=`<h1 class="page-h"><span class="u">${t[0]}</span></h1>${t[1].map(([h,p,todo])=>`${h?`<h2>${h}</h2>`:''}${p?`<p>${p}</p>`:''}<p><mark>${todo}</mark></p>`).join('')}`;}
+</script>
+</body>
+</html>
